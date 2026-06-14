@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Flashcards</h1>
+        <p>Interactive study buddy</p>
+    </header>
+
+    <div class="container">
+        <div id="quiz-container">
+            <div class="card-actions-top">
+                <button class="btn btn-secondary" id="edit-btn" onclick="openEditMode()">Edit</button>
+                <button class="btn btn-danger" id="delete-btn" onclick="deleteCard()">Delete</button>
+            </div>
+            
+            <div class="flashcard-wrapper" onclick="toggleFlip()">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <span class="card-label">Question</span>
+                        <div class="card-content" id="front-text">Loading...</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <span class="card-label">Answer</span>
+                        <div class="card-content" id="back-text">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="prev-btn" onclick="navigate(-1)">Previous</button>
+                <button class="btn btn-primary" id="flip-btn" onclick="event.stopPropagation(); toggleFlip();">Show Answer</button>
+                <button class="btn btn-secondary" id="next-btn" onclick="navigate(1)">Next</button>
+            </div>
+            <div class="progress-container">
+                <span class="progress-text" id="progress">0 / 0</span>
+            </div>
+        </div>
+
+        <div id="empty-container" class="empty-state" style="display: none;">
+            <p class="empty-title">No flashcards available.</p>
+            <p>Add some custom cards below to get started!</p>
+        </div>
+
+        <div class="manage-panel">
+            <h2 class="panel-title" id="panel-title">Add New Flashcard</h2>
+            <form id="card-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="form-front">Question (Front)</label>
+                    <textarea class="form-control" id="form-front" rows="2" required placeholder="Enter the question..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="form-back">Answer (Back)</label>
+                    <textarea class="form-control" id="form-back" rows="2" required placeholder="Enter the answer..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;" onclick="resetForm()">Cancel Edit</button>
+                    <button type="submit" class="btn btn-success" id="save-btn">Add Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

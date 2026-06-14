@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "front": "What is the capital of France?",
+        "back": "Paris"
+    },
+    {
+        "id": 2,
+        "front": "What does HTML stand for?",
+        "back": "HyperText Markup Language"
+    },
+    {
+        "id": 3,
+        "front": "Which planet is known as the Red Planet?",
+        "back": "Mars"
+    }
+]
